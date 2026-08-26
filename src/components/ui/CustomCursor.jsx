@@ -33,7 +33,6 @@ export default function CustomCursor() {
 
     const handleMouseOver = (e) => {
       const target = e.target;
-      // Inside modal overlay — don't override, let browser default show
       if (target.closest('[data-modal]')) {
         setIsHovered(false);
         return;
@@ -70,7 +69,6 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Outer ring */}
       <motion.div
         className="fixed top-0 left-0 w-8 h-8 rounded-full border border-cyan-500 pointer-events-none z-[99998]"
         style={{ x: cursorX, y: cursorY, translateX: '-50%', translateY: '-50%' }}

@@ -5,7 +5,6 @@ import ScrollProgress from '../components/ui/ScrollProgress.jsx';
 import BackToTop from '../components/ui/BackToTop.jsx';
 import Navbar from '../components/layout/Navbar.astro';
 import Footer from '../components/layout/Footer.astro';
-import LoadingScreen from '../components/layout/LoadingScreen.jsx';
 
 const {
   title,
@@ -113,14 +112,13 @@ const {
 
   <body class="bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased">
     <CustomCursor client:load />
-    <LoadingScreen client:load />
     <ScrollProgress client:load />
     <BackToTop client:load />
 
     <div class="relative min-h-screen flex flex-col">
       <Navbar activeItem={sideBarActiveItemID} />
 
-      <main class="flex-grow pt-[72px]">
+      <main class="flex-grow pt-[64px] md:pt-0">
         <slot />
       </main>
 

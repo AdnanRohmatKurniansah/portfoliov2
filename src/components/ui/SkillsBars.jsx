@@ -39,7 +39,7 @@ function SkillBar({ name, level }) {
       <div className="w-full h-2 bg-[var(--border)] rounded-full overflow-hidden">
         <div
           style={{ width }}
-          className="h-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-alt)] rounded-full transition-all duration-1000 ease-out"
+          className="h-full bg-[var(--accent)] rounded-full transition-all duration-1000 ease-out"
         />
       </div>
     </div>

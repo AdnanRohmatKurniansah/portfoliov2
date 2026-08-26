@@ -10,10 +10,6 @@ export default function ScrollProgress() {
   });
 
   return (
-    <motion.div
-      id="scroll-progress-bar"
-      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[var(--accent)] to-[var(--accent-alt)] origin-[0%] z-[10000]"
-      style={{ scaleX }}
-    />
+    <motion.div id="scroll-progress-bar" className="fixed top-0 left-0 right-0 h-[3px] bg-[var(--accent)] origin-[0%] z-[10000]" style={{ scaleX }} />
   );
 }

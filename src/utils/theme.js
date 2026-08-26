@@ -15,10 +15,18 @@ export const getSavedTheme = () => {
 
 export const applyTheme = (theme) => {
   if (typeof window === 'undefined') return;
-  document.documentElement.setAttribute('data-theme', theme);
+
+  const root = document.documentElement;
+  root.classList.add('no-theme-transition');
+  root.setAttribute('data-theme', theme);
   window.localStorage.setItem('theme', theme);
 
-  // Custom event so other components (like React islands) can react to theme changes
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      root.classList.remove('no-theme-transition');
+    });
+  });
+
   const event = new CustomEvent('theme-change', { detail: theme });
   window.dispatchEvent(event);
 };

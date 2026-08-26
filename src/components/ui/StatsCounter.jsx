@@ -32,11 +32,12 @@ function StatItem({ end, suffix = '', label }) {
   }, [end, hasAnimated]);
 
   return (
-    <div ref={ref} className="flex flex-col gap-1.5">
+    <div ref={ref} className="flex flex-row sm:flex-col items-center sm:items-start gap-3 sm:gap-1.5">
       <span className="text-3xl md:text-4xl font-extrabold font-mono-technical text-[var(--text-primary)] leading-none">
         {count}
         <span className="text-[var(--primary)]">{suffix}</span>
       </span>
+
       <span className="text-sm text-[var(--text-primary)]/45 uppercase tracking-widest">
         {label}
       </span>

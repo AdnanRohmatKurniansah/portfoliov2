@@ -1,18 +1,20 @@
 ---
+import { Blocks } from "lucide-react";
+
 const today = new Date();
 
 const navLinks = [
   { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
   { label: 'Projects', href: '/projects' },
-  { label: 'CV / Resume', href: '/cv' },
   { label: 'Contact', href: '/contact' },
 ];
 
 const services = [
-  { label: 'Frontend Development', href: '/contact' },
-  { label: 'Backend & API', href: '/contact' },
-  { label: 'Full-Stack Web Apps', href: '/contact' },
-  { label: 'UI/UX Implementation', href: '/contact' },
+  { label: 'Website Development', href: '/services/website-development' },
+  { label: 'Fullstack Web Development', href: '/services/fullstack-web-development' },
+  { label: 'Backend & API Development', href: '/services/backend-api-development' },
+  { label: 'E-Commerce Development', href: '/services/ecommerce-development' },
 ];
 
 const socialLinks = [
@@ -25,13 +27,16 @@ const socialLinks = [
 
 <footer class="border-t border-[var(--border)]">
   <div class="max-w-7xl mx-auto px-6 lg:px-10">
-    <div class="py-16 md:py-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
-      <div class="flex flex-col gap-6 lg:col-span-1">
+    <div class="py-16 md:py-20 grid grid-cols-2 lg:grid-cols-7 gap-10 lg:gap-12">
+      <div class="flex flex-col gap-6 col-span-2 lg:col-span-3">
         <div class="flex flex-col gap-3">
           <a href="/"
-            class="text-2xl md:text-3xl font-bold tracking-tight text-[var(--text-primary)] hover:opacity-70 transition-opacity duration-200 w-fit"
+            class="flex items-center mb-2 gap-2 text-2xl md:text-3xl font-bold tracking-tight text-[var(--text-primary)] hover:opacity-70 transition-opacity duration-200 w-fit"
             aria-label="Arksitec home">
-            Ark<span class="text-[var(--text-primary)]/50">sitec.</span>
+            <div class="icon bg-[var(--accent)] rounded-full p-2 flex items-center justify-center">
+              <Blocks className='text-white' size={26} />
+            </div>
+            <div>Ark<span class="text-[var(--text-primary)]/50">sitec.</span></div>
           </a>
           <p class="text-md text-[var(--text-primary)]/50 leading-relaxed">
             Fullstack developer building scalable, production-ready web applications from concept to deployment.
@@ -41,19 +46,15 @@ const socialLinks = [
           <span class="availability-dot w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0"></span>
           <span class="text-md text-emerald-400/80 font-medium">Available for projects</span>
         </div>
-        <a
-          href="/contact"
-          class="interactive w-fit inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] hover:opacity-85 transition-all duration-200 hover:-translate-y-px"
-        >
+        <a href="/contact" class="interactive w-fit inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] hover:opacity-85 transition-all duration-200 hover:-translate-y-px">
           Hire Me
           <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M1 7h12M7 1l6 6-6 6"/>
           </svg>
         </a>
       </div>
-
       <div class="flex flex-col gap-5">
-        <p class="text-md font-bold uppercase tracking-widest text-[var(--text-primary)]/30 font-mono-technical">Navigation</p>
+        <p class="text-md font-bold uppercase tracking-widest text-[var(--text-primary)]/70 font-mono-technical">Navigation</p>
         <nav class="flex flex-col gap-3">
           {navLinks.map(link => (
             <a
@@ -65,9 +66,8 @@ const socialLinks = [
           ))}
         </nav>
       </div>
-
-      <div class="flex flex-col gap-5">
-        <p class="text-md font-bold uppercase tracking-widest text-[var(--text-primary)]/30 font-mono-technical">Services</p>
+      <div class="flex flex-col gap-5 col-span-2 lg:col-span-2 order-2 md:order-1">
+        <p class="text-md font-bold uppercase tracking-widest text-[var(--text-primary)]/70 font-mono-technical">Services</p>
         <nav class="flex flex-col gap-3">
           {services.map(link => (
             <a
@@ -79,9 +79,8 @@ const socialLinks = [
           ))}
         </nav>
       </div>
-
-      <div class="flex flex-col gap-5">
-        <p class="text-md font-bold uppercase tracking-widest text-[var(--text-primary)]/30 font-mono-technical">Connect</p>
+      <div class="flex flex-col gap-5 order-1 md:order-2">
+        <p class="text-md font-bold uppercase tracking-widest text-[var(--text-primary)]/70 font-mono-technical">Connect</p>
         <nav class="flex flex-col gap-3">
           {socialLinks.map(link => (
             <a

@@ -1,4 +1,5 @@
 ---
+import { Blocks } from 'lucide-react';
 import DarkModeToggle from '../ui/DarkModeToggle.jsx';
 
 interface Props {
@@ -8,67 +9,127 @@ interface Props {
 const { activeItem } = Astro.props;
 
 const navLinks = [
-  { name: 'Home', href: '/' },
+  { name: 'Home',     href: '/' },
+  { name: 'About',       href: '/about' },
   { name: 'Projects', href: '/projects' },
-  { name: 'CV', href: '/cv' },
-  { name: 'Contact', href: '/contact' },
+  { name: 'Contact',  href: '/contact' },
 ];
+
+const serviceLinks = [
+  { name: 'Website Development',      href: '/services/website-development' },
+  { name: 'Fullstack Web Development', href: '/services/fullstack-web-development' },
+  { name: 'Backend & API Development', href: '/services/backend-api-development' },
+  { name: 'Custom Web Solutions',      href: '/services/custom-web-solutions' },
+];
+
+const isServices = activeItem === 'services';
 ---
 
-<header
-  id="main-header"
-  class="fixed top-0 left-0 right-0 z-50 border-b transition-all duration-400"
-  style="border-color: var(--border);"
->
-  <div class="max-w-7xl mx-auto px-6 lg:px-10">
-    <div id="header-inner" class="flex items-center justify-between h-[72px] md:h-[80px] transition-all duration-400">
-      <a href="/" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50 rounded"
-        aria-label="Arksitec — home">
-        <span class="text-2xl md:text-3xl  font-bold tracking-tight text-[var(--text-primary)] hover:opacity-70 transition-opacity duration-200 select-none">
-          Ark<span class="text-[var(--text-primary)]/50">sitec.</span>
-        </span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
-        {navLinks.map((link) => (
-          <a
-            href={link.href}
-            class={`relative px-4 py-2 rounded-lg text-md font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50 ${
-              activeItem === link.name.toLowerCase()
+<div
+  id="desktop-nav"
+  class="hidden md:block fixed top-0 left-0 right-0 z-50 pt-[16px] pointer-events-none">
+  <div class="max-w-7xl mx-auto px-6">
+    <div
+      id="navbar-pill"
+      class="navbar-pill pointer-events-auto grid items-center h-[66px] px-3 rounded-2xl border transition-[background,border-color,box-shadow] duration-300"
+      style="grid-template-columns: 1fr auto 1fr;">
+      <div class="flex items-center">
+        <a href="/" class="px-2 py-1 flex items-center gap-2 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50">
+          <div class="icon bg-[var(--accent)] rounded-full p-2 flex items-center justify-center">
+            <Blocks className='text-white' size={20} />
+          </div>
+          <span class="text-[24px] font-bold tracking-tight select-none whitespace-nowrap text-[var(--text-primary)] hover:opacity-70 transition-opacity duration-200">
+            Ark<span class="opacity-40">sitec.</span>
+          </span>
+        </a>
+      </div>
+      <nav class="flex items-center gap-0.5" aria-label="Main navigation">
+        {navLinks.slice(0, 3).map((link) => (
+          <a href={link.href} class={`relative px-5 py-1.5 rounded-xl text-[15px] font-medium whitespace-nowrap transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50
+              ${activeItem === link.name.toLowerCase()
                 ? 'text-[var(--text-primary)]'
                 : 'text-[var(--text-primary)]/50 hover:text-[var(--text-primary)]'
-            }`}
-            data-nav-link
-          >
+              }`}>
             {link.name}
-            {activeItem === link.name.toLowerCase() && (
-              <span
-                class="absolute bottom-0 left-3 right-3 h-px bg-[var(--text-primary)] rounded-full"
-                aria-hidden="true"
-              />
-            )}
+          </a>
+        ))}
+        <div class="relative" id="services-dropdown-wrapper">
+          <a href="/services"
+            id="services-dropdown-btn"
+            class={`flex items-center gap-1 px-5 py-1.5 rounded-xl text-[15px] font-medium whitespace-nowrap transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50
+              ${isServices
+                ? 'text-[var(--text-primary)]'
+                : 'text-[var(--text-primary)]/50 hover:text-[var(--text-primary)]'
+              }`}
+            aria-expanded="false"
+            aria-haspopup="true">
+            Services
+            <svg id="services-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="transition-transform duration-200 opacity-50" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </a>
+
+          <div
+            id="services-dropdown"
+            class="absolute top-full left-1/2 -translate-x-1/2 mt-2.5 w-[260px] rounded-2xl border border-[var(--border)] overflow-hidden shadow-2xl opacity-0 -translate-y-2 pointer-events-none transition-all duration-200 ease-out z-50"
+            style="background: color-mix(in srgb, var(--bg-primary) 96%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);"
+            role="menu">
+            <div class="p-2 flex flex-col gap-0.5">
+              {serviceLinks.map((link) => (
+                <a href={link.href} class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[var(--text-primary)]/60 hover:text-[var(--text-primary)] hover:bg-[var(--border)]/60 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40"
+                  role="menuitem"
+                  data-dropdown-link>
+                  <span class="w-1 h-1 rounded-full bg-[var(--text-primary)]/20 flex-shrink-0" aria-hidden="true"></span>
+                  {link.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {navLinks.slice(3).map((link) => (
+          <a href={link.href} class={`relative px-5 py-1.5 rounded-xl text-[15px] font-medium whitespace-nowrap transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50
+              ${activeItem === link.name.toLowerCase()
+                ? 'text-[var(--text-primary)]'
+                : 'text-[var(--text-primary)]/50 hover:text-[var(--text-primary)]'
+              }`}>
+            {link.name}
           </a>
         ))}
       </nav>
 
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2 justify-end">
         <DarkModeToggle client:load />
-        <a href="/contact"
-          class="interactive hidden md:inline-flex items-center gap-1.5 px-5 py-3 rounded-lg text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] hover:opacity-85 transition-all duration-200 hover:-translate-y-px active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50">
+        <a href="/contact" class="ml-3 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] transition-all duration-200 hover:opacity-85 hover:-translate-y-px active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50">
           Hire Me
-          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M1 7h12M7 1l6 6-6 6"/>
-          </svg>
         </a>
+      </div>
+    </div>
+  </div>
+</div>
 
+
+<header
+  id="mobile-header"
+  class="md:hidden fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300"
+  style="border-color: var(--border);">
+  <div class="max-w-7xl mx-auto px-6">
+    <div id="mobile-header-inner" class="flex items-center justify-between h-[64px] transition-all duration-300">
+      <a href="/" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50 rounded" aria-label="Arksitec — home">
+        <span class="text-[24px] font-bold tracking-tight text-[var(--text-primary)] hover:opacity-70 transition-opacity duration-200 select-none">
+          Ark<span class="text-[var(--text-primary)]/50">sitec.</span>
+        </span>
+      </a>
+      <div class="flex items-center gap-3">
+        <DarkModeToggle client:load />
         <button
           id="mobile-menu-btn"
           aria-label="Toggle mobile menu"
           aria-expanded="false"
-          class="md:hidden w-9 h-9 flex flex-col justify-center items-center gap-[5px] rounded-lg border border-[var(--border)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50 transition-all duration-200"
+          class="w-9 h-9 flex flex-col justify-center items-center gap-[5px] rounded-lg border border-[var(--border)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50 transition-all duration-200"
         >
           <span class="w-[17px] h-[1.5px] bg-[var(--text-primary)] transition-all duration-300 origin-center" id="hamburger-top"></span>
-          <span class="w-[17px] h-[1.5px] bg-[var(--text-primary)] transition-all duration-300" id="hamburger-mid"></span>
+          <span class="w-[17px] h-[1.5px] bg-[var(--text-primary)] transition-all duration-300"               id="hamburger-mid"></span>
           <span class="w-[17px] h-[1.5px] bg-[var(--text-primary)] transition-all duration-300 origin-center" id="hamburger-bot"></span>
         </button>
       </div>
@@ -77,32 +138,55 @@ const navLinks = [
 
   <div
     id="mobile-menu"
-    class="md:hidden fixed inset-x-0 bg-[var(--bg-primary)]/98 backdrop-blur-xl border-b border-[var(--border)] -translate-y-full opacity-0 pointer-events-none transition-all duration-300 ease-out"
-    style="top: 72px;"
-  >
+    class="fixed inset-x-0 bg-[var(--bg-primary)]/98 backdrop-blur-xl border-b border-[var(--border)] -translate-y-full opacity-0 pointer-events-none transition-all duration-300 ease-out overflow-y-auto"
+    style="top: 64px; max-height: calc(100vh - 64px);">
     <nav class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-0.5">
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          class={`group relative px-4 py-2 rounded-lg text-sm font-medium overflow-hidden
-          transition-all duration-300
-          focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50
-          ${
-            activeItem === link.name.toLowerCase()
+      {navLinks.slice(0, 3).map((link) => (
+        <a href={link.href} class={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50
+            ${activeItem === link.name.toLowerCase()
               ? 'text-[var(--text-primary)]'
               : 'text-[var(--text-primary)]/50 hover:text-[var(--text-primary)]'
-          }`}
-          data-nav-link
-        >
-          <span class="relative z-10">
-            {link.name}
-          </span>
+            }`}
+          data-mobile-link>
+          {link.name}
         </a>
       ))}
+      
+      <div class="flex flex-col gap-0.5">
+        <button type="button" id="mobile-services-btn" class={`flex items-center justify-between gap-2 w-full text-left px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50 ${isServices ? 'text-[var(--text-primary)]' : 'text-[var(--text-primary)]/50 hover:text-[var(--text-primary)]'}`} aria-expanded="false" aria-controls="mobile-services-panel">
+          <span>Services</span>
+          <svg id="mobile-services-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="transition-transform duration-200 opacity-50 flex-shrink-0" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div id="mobile-services-panel" class="overflow-hidden max-h-0 transition-all duration-250 ease-out">
+          <div class="flex flex-col gap-0.5 ml-4 pl-3 border-l border-[var(--border)] py-1">
+            <a href="/services" class="px-3 py-2 rounded-lg text-sm font-medium text-[var(--text-primary)]/60 hover:text-[var(--text-primary)] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40" data-mobile-link>
+              All Services
+            </a>
+            {serviceLinks.map((link) => (
+              <a href={link.href} class="px-3 py-2 rounded-lg text-sm text-[var(--text-primary)]/50 hover:text-[var(--text-primary)] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40" data-mobile-link>
+                {link.name}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {navLinks.slice(3).map((link) => (
+        <a href={link.href} class={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50
+            ${activeItem === link.name.toLowerCase()
+              ? 'text-[var(--text-primary)]'
+              : 'text-[var(--text-primary)]/50 hover:text-[var(--text-primary)]'
+            }`}
+          data-mobile-link>
+          {link.name}
+        </a>
+      ))}
+
       <div class="pt-3 mt-1">
-        <a href="/contact"
-          class="interactive flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] transition-all duration-200"
-          data-mobile-nav-link>
+        <a href="/contact" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] transition-all duration-200"
+          data-mobile-link>
           Hire Me
         </a>
       </div>
@@ -110,52 +194,121 @@ const navLinks = [
   </div>
 </header>
 
+
 <script>
-  const header = document.getElementById('main-header');
-  const headerInner = document.getElementById('header-inner');
+  const pill = document.getElementById('navbar-pill');
+  const mobileHeader = document.getElementById('mobile-header');
+  const mobileHeaderInner = document.getElementById('mobile-header-inner');
 
-  const handleScroll = () => {
-    if (window.scrollY > 10) {
-      header?.classList.add('bg-[var(--bg-primary)]/90', 'backdrop-blur-xl');
-      headerInner?.classList.replace('h-[72px]', 'h-14');
+  const onScroll = () => {
+    const scrolled = window.scrollY > 20;
+    pill?.classList.toggle('scrolled', scrolled);
+    if (scrolled) {
+      mobileHeader?.classList.add('bg-[var(--bg-primary)]/90', 'backdrop-blur-xl', 'scrolled');
+      mobileHeaderInner?.classList.replace('h-[64px]', 'h-[56px]');
     } else {
-      header?.classList.remove('bg-[var(--bg-primary)]/90', 'backdrop-blur-xl');
-      headerInner?.classList.replace('h-14', 'h-[72px]');
+      mobileHeader?.classList.remove('bg-[var(--bg-primary)]/90', 'backdrop-blur-xl', 'scrolled');
+      mobileHeaderInner?.classList.replace('h-[56px]', 'h-[64px]');
     }
   };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
+  const dropWrapper = document.getElementById('services-dropdown-wrapper');
+  const dropBtn      = document.getElementById('services-dropdown-btn');
+  const dropdown     = document.getElementById('services-dropdown');
+  const chevron      = document.getElementById('services-chevron');
+  let dropOpen        = false;
+  let closeTimer: ReturnType<typeof setTimeout> | undefined;
 
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  const hTop = document.getElementById('hamburger-top');
-  const hMid = document.getElementById('hamburger-mid');
-  const hBot = document.getElementById('hamburger-bot');
-  let isOpen = false;
-
-  const toggleMenu = () => {
-    isOpen = !isOpen;
-    btn?.setAttribute('aria-expanded', String(isOpen));
-    if (isOpen) {
-      menu?.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
-      menu?.classList.add('translate-y-0', 'opacity-100');
-      hTop?.classList.add('rotate-45', 'translate-y-[6.5px]');
-      hMid?.classList.add('opacity-0');
-      hBot?.classList.add('-rotate-45', '-translate-y-[6.5px]');
-      document.body.style.overflow = 'hidden';
-    } else {
-      menu?.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
-      menu?.classList.remove('translate-y-0', 'opacity-100');
-      hTop?.classList.remove('rotate-45', 'translate-y-[6.5px]');
-      hMid?.classList.remove('opacity-0');
-      hBot?.classList.remove('-rotate-45', '-translate-y-[6.5px]');
-      document.body.style.overflow = '';
-    }
+  const openDrop = () => {
+    clearTimeout(closeTimer);
+    dropOpen = true;
+    dropBtn?.setAttribute('aria-expanded', 'true');
+    dropdown?.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+    dropdown?.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+    if (chevron) chevron.style.transform = 'rotate(180deg)';
   };
 
-  btn?.addEventListener('click', toggleMenu);
-  document.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
-    link.addEventListener('click', () => { if (isOpen) toggleMenu(); });
+  const closeDrop = () => {
+    dropOpen = false;
+    dropBtn?.setAttribute('aria-expanded', 'false');
+    dropdown?.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+    dropdown?.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+    if (chevron) chevron.style.transform = '';
+  };
+
+  const scheduleClose = () => {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(closeDrop, 150);
+  };
+
+  dropWrapper?.addEventListener('mouseenter', openDrop);
+  dropWrapper?.addEventListener('mouseleave', scheduleClose);
+
+  dropBtn?.addEventListener('focus', openDrop);
+  dropWrapper?.addEventListener('focusout', (e) => {
+    if (!dropWrapper.contains(e.relatedTarget as Node)) closeDrop();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeDrop(); closeMenu(); }
+  });
+
+  document.querySelectorAll('[data-dropdown-link]').forEach((el) => {
+    el.addEventListener('click', closeDrop);
+  });
+
+  const btn   = document.getElementById('mobile-menu-btn');
+  const menu  = document.getElementById('mobile-menu');
+  const hTop  = document.getElementById('hamburger-top');
+  const hMid  = document.getElementById('hamburger-mid');
+  const hBot  = document.getElementById('hamburger-bot');
+  let isOpen  = false;
+
+  const openMenu = () => {
+    isOpen = true;
+    btn?.setAttribute('aria-expanded', 'true');
+    menu?.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+    menu?.classList.add('translate-y-0', 'opacity-100');
+    hTop?.classList.add('rotate-45', 'translate-y-[6.5px]');
+    hMid?.classList.add('opacity-0');
+    hBot?.classList.add('-rotate-45', '-translate-y-[6.5px]');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeMenu = () => {
+    isOpen = false;
+    btn?.setAttribute('aria-expanded', 'false');
+    menu?.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+    menu?.classList.remove('translate-y-0', 'opacity-100');
+    hTop?.classList.remove('rotate-45', 'translate-y-[6.5px]');
+    hMid?.classList.remove('opacity-0');
+    hBot?.classList.remove('-rotate-45', '-translate-y-[6.5px]');
+    document.body.style.overflow = '';
+  };
+
+  btn?.addEventListener('click', () => isOpen ? closeMenu() : openMenu());
+
+  document.querySelectorAll('[data-mobile-link]').forEach((el) => {
+    el.addEventListener('click', closeMenu);
+  });
+
+  const mobileServicesBtn   = document.getElementById('mobile-services-btn');
+  const mobileServicesPanel = document.getElementById('mobile-services-panel');
+  const mobileChevron       = document.getElementById('mobile-services-chevron');
+  let servicesExpanded      = false;
+
+  mobileServicesBtn?.addEventListener('click', () => {
+    servicesExpanded = !servicesExpanded;
+    mobileServicesBtn.setAttribute('aria-expanded', String(servicesExpanded));
+    if (mobileServicesPanel) {
+      mobileServicesPanel.style.maxHeight = servicesExpanded
+        ? mobileServicesPanel.scrollHeight + 'px'
+        : '0px';
+    }
+    if (mobileChevron) {
+      mobileChevron.style.transform = servicesExpanded ? 'rotate(180deg)' : '';
+    }
   });
 </script>

@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/ui/ContactForm.jsx";
 import SocialLinks3D from "../components/ui/SocialLinks3D.jsx";
+import CtaSection from "../components/sections/CtaSection.astro";
 ---
 
 <Layout
@@ -9,16 +10,16 @@ import SocialLinks3D from "../components/ui/SocialLinks3D.jsx";
   description="Get in touch with Adnan Rohmat Kurniansah for projects, collaborations, or just a conversation."
   sideBarActiveItemID="contact"
 >
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 md:py-32 flex flex-col gap-16">
-    <div>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-[60px] md:pt-32 pb-16 md:pb-32 flex flex-col gap-16">
+    <div class="text-center">
       <div class="eyebrow mb-4">Get in Touch</div>
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-        <h1 class="section-heading text-[var(--text-primary)]">
-          Let's build something<br />
-          <span class="gradient-text">together.</span>
+      <div class="flex flex-col items-center justify-between gap-4 md:items-center text-center">
+        <h1 class="section-heading text-[var(--text-primary)] max-w-xl">
+          Let's build <br />
+          <span class="gradient-text">something together</span>
         </h1>
-        <p class="text-sm text-[var(--text-primary)]/55 max-w-sm leading-relaxed md:text-right">
-          Open to freelance work, collaborations, or a quick conversation about tech and ideas.
+        <p class="text-base md:text-lg text-[var(--text-primary)]/55 max-w-xl leading-relaxed text-center">
+          Open to freelance work, collaborations, or a quick conversation about tech, ideas, and building something meaningful together.
         </p>
       </div>
     </div>
@@ -104,5 +105,7 @@ import SocialLinks3D from "../components/ui/SocialLinks3D.jsx";
         <ContactForm client:visible />
       </div>
     </div>
+
+    <CtaSection />
   </div>
 </Layout>

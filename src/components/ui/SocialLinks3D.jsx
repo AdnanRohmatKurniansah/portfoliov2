@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail } from 'lucide-react';
 
-// Inline brand SVGs — not available in lucide-react v1.21
 const GithubIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
@@ -58,7 +57,6 @@ export default function SocialLinks3D() {
             onMouseEnter={() => setHoveredIdx(idx)}
             onMouseLeave={() => setHoveredIdx(null)}
           >
-            {/* Accessible Tooltip */}
             <AnimatePresence>
               {isHovered && (
                 <motion.div
@@ -66,16 +64,13 @@ export default function SocialLinks3D() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.85 }}
                   transition={{ duration: 0.15, ease: 'easeOut' }}
-                  className="absolute -top-11 left-1/2 -translate-x-1/2 bg-[var(--bg-surface)] border border-[var(--border)] px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shadow-xl z-20 pointer-events-none text-[var(--text-primary)]"
-                >
+                  className="absolute -top-11 left-1/2 -translate-x-1/2 bg-[var(--bg-surface)] border border-[var(--border)] px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shadow-xl z-20 pointer-events-none text-[var(--text-primary)]">
                   {social.name}
-                  {/* Tooltip caret */}
                   <div className="w-1.5 h-1.5 bg-[var(--bg-surface)] border-r border-b border-[var(--border)] rotate-45 mx-auto -mt-1" />
                 </motion.div>
               )}
             </AnimatePresence>
 
-            {/* 3D Y-Axis Flipping Link */}
             <motion.a
               href={social.href}
               target="_blank"
@@ -84,8 +79,7 @@ export default function SocialLinks3D() {
               animate={{ rotateY: isHovered ? 360 : 0 }}
               transition={{ duration: 0.6, ease: 'easeInOut' }}
               className="interactive w-12 h-12 rounded-xl border border-[var(--border)] bg-[var(--card)]/30 backdrop-blur-md flex items-center justify-center text-[var(--text-primary)] hover:border-cyan-500 hover:text-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 shadow-md"
-              style={{ transformStyle: 'preserve-3d' }}
-            >
+              style={{ transformStyle: 'preserve-3d' }}>
               <div style={{ transform: 'translateZ(10px)' }} className="flex items-center justify-center">
                 {social.icon}
               </div>

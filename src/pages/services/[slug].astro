@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { servicesData } from '../../data/services.js';
+import { projectsData } from '../../utils/projectsData.js';
+import ServiceHero from '../../components/services/ServiceHero.astro';
+import ServiceFeatures from '../../components/services/ServiceFeatures.astro';
+import ServiceBenefits from '../../components/services/ServiceBenefits.astro';
+import ServiceProcess from '../../components/services/ServiceProcess.astro';
+import ServiceFaq from '../../components/services/ServiceFaq.astro';
+import ServiceCta from '../../components/services/ServiceCta.astro';
+
+export async function getStaticPaths() {
+  return servicesData.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+
+const seoTitle = `${service.title} | Adnan Rohmat Kurniansah`;
+const seoDesc = service.longDescription;
+---
+
+<Layout
+  title={seoTitle}
+  description={seoDesc}
+  sideBarActiveItemID="services"
+>
+  <ServiceHero service={service} />
+  <ServiceBenefits benefits={service.benefits} />
+  <ServiceFeatures canBuild={service.canBuild} techStacks={service.techStacks} />
+  <ServiceProcess process={service.process} />
+  <ServiceFaq faqs={service.faqs} />
+  <ServiceCta heading={service.cta.heading} description={service.cta.description} />
+</Layout>

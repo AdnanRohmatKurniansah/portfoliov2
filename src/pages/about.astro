@@ -1,0 +1,60 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Timeline from "../components/ui/Timeline.jsx";
+import Skills from "../components/sections/Skills.astro";
+import CtaSection from "../components/sections/CtaSection.astro";
+---
+
+<Layout
+  title="About | Adnan Rohmat Kurniansah"
+  description="Learn more about Adnan Rohmat Kurniansah, a Fullstack Developer passionate about building scalable web applications and solving real-world problems."
+  sideBarActiveItemID="about">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-[60px] md:pt-32 pb-16 md:pb-32 flex flex-col gap-16">
+    <div class="text-center">
+      <div class="eyebrow mb-4">About Me</div>
+      <div class="flex flex-col items-center justify-between gap-4 md:items-center text-center">
+        <h1 class="section-heading text-[var(--text-primary)] max-w-xl">
+          Building with <br />
+          <span class="gradient-text">curiosity & purpose</span>
+        </h1>
+        <p class="text-base md:text-lg text-[var(--text-primary)]/55 max-w-xl leading-relaxed text-center">
+          I'm a Fullstack Developer who enjoys turning ideas into reliable, thoughtful web experiences while continuously learning and exploring better ways to build.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-base p-7 md:p-8 flex flex-col md:flex-row gap-6 items-start">
+      <div class="w-24 h-2w-24 rounded-2xl overflow-hidden border border-[var(--border)] flex-shrink-0">
+        <img src="/profile.jpeg" alt="Adnan Rohmat Kurniansah" class="w-full h-full object-cover object-top" loading="lazy" />
+      </div>
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-col gap-2">
+          <h2 class="text-xl font-bold text-[var(--text-primary)]">Adnan Rohmat Kurniansah</h2>
+          <p class="text-sm font-mono-technical text-[var(--accent)]">Fullstack Developer / Software Engineer</p>
+        </div>
+        <p class="text-base text-[var(--text-primary)]/65 leading-relaxed max-w-2xl">
+          1,5 years building modern web applications as a Fullstack Developer, working across
+          frontend and backend to turn ideas into practical, scalable products. I focus on
+          clean code, thoughtful user experiences, and solutions that solve real-world problems.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 mt-4 text-sm text-[var(--text-primary)]/45 font-mono-technical">
+          <span class="flex items-center gap-1.5">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Yogyakarta, Indonesia
+          </span>
+          <span class="flex items-center gap-1.5">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            atnandimas@gmail.com
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-6">
+      <h2 class="text-base font-semibold text-[var(--text-primary)]">Experience & Education</h2>
+      <Timeline client:load />
+    </div>
+    <Skills />
+    <CtaSection />
+  </div>
+</Layout>

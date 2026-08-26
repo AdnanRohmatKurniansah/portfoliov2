@@ -1,0 +1,74 @@
+---
+interface TechStack {
+  label: string;
+  description: string;
+  technologies: string[];
+}
+interface Props {
+  canBuild: string[];
+  techStacks: TechStack[];
+}
+const { canBuild, techStacks } = Astro.props;
+---
+
+<section class="py-14 md:py-20 border-b border-[var(--border)]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
+      <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-3">
+          <div class="eyebrow">What I can build</div>
+          <h2 class="text-2xl md:text-3xl font-bold text-[var(--text-primary)] leading-snug">
+            Projects and deliverables<br class="hidden md:block" /> for this service
+          </h2>
+        </div>
+        <ul class="flex flex-col gap-0">
+          {canBuild.map((item) => (
+            <li class="flex items-start gap-3 py-3.5 border-b border-[var(--border)] last:border-0">
+              <span class="flex-shrink-0 mt-[5px] w-1.5 h-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+              <span class="text-[var(--text-primary)]/75 text-sm md:text-base leading-relaxed">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-3">
+          <div class="eyebrow">Technology</div>
+          <h2 class="text-2xl md:text-3xl font-bold text-[var(--text-primary)] leading-snug">
+            Stack options for<br class="hidden md:block" /> this service
+          </h2>
+          <p class="text-base text-[var(--text-primary)]/45 leading-relaxed">
+            Technology is chosen based on your project requirements and hosting environment.
+          </p>
+        </div>
+
+        {techStacks.length === 1 ? (
+          <div class="flex flex-wrap gap-2">
+            {techStacks[0].technologies.map((tech) => (
+              <span class="text-sm font-mono-technical px-3.5 py-2 rounded-xl border border-[var(--border)] text-[var(--text-primary)]/60 bg-[var(--bg-surface)]/50 hover:border-[var(--accent)]/30 hover:text-[var(--accent)] transition-all duration-200">
+                {tech}
+              </span>
+            ))}
+          </div>
+        ) : (
+          <div class="flex flex-col gap-5">
+            {techStacks.map((stack) => (
+              <div class="flex flex-col gap-3 p-4 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)]/30">
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-sm font-semibold text-[var(--text-primary)]/80">{stack.label}</span>
+                  <span class="text-sm text-[var(--text-primary)]/40 leading-relaxed">{stack.description}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  {stack.technologies.map((tech) => (
+                    <span class="text-xs font-mono-technical px-2.5 py-1.5 rounded-lg border border-[var(--accent)]/30 text-[var(--accent)]/55 bg-[var(--accent)]/5 hover:border-[var(--accent)]/30 hover:text-[var(--accent)] transition-all duration-200">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

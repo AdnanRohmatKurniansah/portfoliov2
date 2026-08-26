@@ -30,7 +30,7 @@ function TimelineItem({ title, subtitle, description, isLast = false }) {
         {description && description.length > 0 && (
           <ul className="flex flex-col gap-1.5 mt-0.5">
             {description.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-sm text-[var(--text-primary)]/60 leading-relaxed">
+              <li key={idx} className="flex items-start gap-2 text-md text-[var(--text-primary)]/60 leading-relaxed">
                 <span className="w-1 h-1 rounded-full bg-[var(--accent)]/60 flex-shrink-0 mt-2" />
                 {item}
               </li>
@@ -77,10 +77,6 @@ export default function Timeline() {
       title: 'SMKN 1 BANTUL',
       subtitle: '2021 — 2024 · Bantul, DIY',
     },
-    {
-      title: 'SMPN 1 PUNDONG',
-      subtitle: '2018 — 2021 · Bantul, DIY',
-    }
   ];
 
   return (

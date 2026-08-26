@@ -8,7 +8,6 @@ export default function DarkModeToggle() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Set theme on mount from localStorage or system preference
     setTheme(getSavedTheme());
     setMounted(true);
 

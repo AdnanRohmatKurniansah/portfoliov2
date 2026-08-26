@@ -1,11 +1,3 @@
-/**
- * animations.js — FR-019
- * Shared animation presets for Framer Motion and GSAP ScrollTrigger.
- * Import these instead of hardcoding duration/ease values across components.
- */
-
-// ── Framer Motion variants ──────────────────────────────────────────────────
-
 export const fadeUp = {
   hidden: { opacity: 0, y: 32 },
   visible: {

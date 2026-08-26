@@ -1,11 +1,10 @@
 :root {
-  /* Default: Dark theme */
   --bg-primary: #0a0a0f;
   --bg-surface: #111827;
-  --card: #1a1f2e; /* or rgba(255,255,255,0.05) for glassmorphism */
+  --card: #1a1f2e; 
   --text-primary: #e2e8f0;
-  --accent: #06b6d4;       /* cyan */
-  --accent-alt: #a855f7;   /* purple */
+  --accent: #06b6d4;       
+  --accent-alt: #a855f7;  
   --border: rgba(255, 255, 255, 0.1);
 }
 
@@ -31,14 +30,19 @@ html[data-theme="light"] {
   color-scheme: light;
 }
 
-/* Color transition definition */
 *, *::before, *::after {
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 300ms;
 }
 
-/* Monospace fonts for technical/code components */
+html.no-theme-transition *,
+html.no-theme-transition *::before,
+html.no-theme-transition *::after {
+  transition: none !important;
+  animation-duration: 0s !important;
+}
+
 .font-mono-technical {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }

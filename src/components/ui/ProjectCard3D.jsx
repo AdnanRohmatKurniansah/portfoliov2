@@ -1,6 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 
 export default function ProjectCard3D({ project, onClick }) {
   const cardRef = useRef(null);
@@ -73,15 +72,6 @@ export default function ProjectCard3D({ project, onClick }) {
             }}
           />
 
-          <div
-            className="absolute inset-0 flex items-center justify-center transition-all duration-300"
-            style={{ opacity: hovered ? 1 : 0 }}
-          >
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--bg-primary)]/85 backdrop-blur-sm border border-[var(--border)] text-sm font-medium text-[var(--text-primary)] shadow-lg">
-              View details
-              <ArrowUpRight size={12} strokeWidth={2.5} />
-            </span>
-          </div>
         </div>
 
         <div className="flex flex-col gap-3 p-5 flex-grow"
@@ -89,8 +79,7 @@ export default function ProjectCard3D({ project, onClick }) {
         >
           <div className="flex flex-col gap-1.5">
             <h3
-              className="text-base font-semibold leading-snug transition-colors duration-200"
-              style={{ color: hovered ? 'var(--accent)' : 'var(--text-primary)' }}
+              className="text-base font-semibold leading-snug transition-colors text-var(--accent) duration-200"
             >
               {project.title}
             </h3>

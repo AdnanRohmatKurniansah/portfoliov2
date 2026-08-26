@@ -1,0 +1,36 @@
+---
+interface Props {
+  process: Array<{ step: string; title: string; desc: string }>;
+}
+const { process } = Astro.props;
+
+const tagColor = (i: number) => (i % 2 === 0 ? "var(--accent)" : "var(--accent-alt)");
+---
+
+<section class="py-14 md:py-20 border-b border-[var(--border)]">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col gap-4 mb-12 md:mb-18">
+      <div class="eyebrow">Process</div>
+      <h2 class="text-2xl md:text-3xl font-bold text-[var(--text-primary)] leading-snug max-w-lg">
+        How a project unfolds
+      </h2>
+      <p class="text-base text-[var(--text-primary)]/50 leading-relaxed max-w-2xl">
+        A clear and collaborative process that keeps the project focused, transparent, and moving smoothly from the initial idea to the final result.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 relative mb-4 md:mb-6">
+      <div class="hidden lg:block absolute top-5 left-0 right-0 h-px bg-[var(--border)] z-0" aria-hidden="true"></div>
+      {process.map((item, i) => (
+        <div class="relative flex flex-col gap-4 z-10">
+          <div class="w-10 md:w-12 h-10 md:h-12 rounded-full border bg-[var(--bg-surface)] flex items-center justify-center flex-shrink-0" style={`border-color: color-mix(in srgb, ${tagColor(i)} 30%, transparent);`}>
+            <span class="text-xs font-mono-technical" style={`color: ${tagColor(i)};`}>{item.step}</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <h3 class="text-base md:text-lg font-semibold text-[var(--text-primary)]">{item.title}</h3>
+            <p class="text-sm md:text-[15px] text-[var(--text-primary)]/55 leading-relaxed">{item.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -2,8 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="404 — Page Not Found">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-40 pb-32 flex flex-col items-center text-center gap-8 min-h-[70vh] justify-center">
+<Layout title="404 | Page Not Found">
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10 pt-40 pb-32 flex flex-col items-center text-center gap-8 min-h-screen justify-center">
+    <div class="grid-glow-bg" aria-hidden="true" id="grid-glow-canvas-container">
+      <div class="grid-glow-lines"></div>
+      <div class="grid-glow-fade"></div>
+    </div>
     <div class="eyebrow">Error 404</div>
     <div class="flex flex-col gap-4">
       <h1 class="text-[clamp(5rem,18vw,7rem)] font-extrabold leading-none tracking-tight font-mono-technical gradient-text select-none">
@@ -20,7 +24,7 @@ import Layout from "../layouts/Layout.astro";
     <div class="flex flex-wrap items-center justify-center gap-3 mt-2">
       <a
         href="/"
-        class="interactive inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] hover:bg-[var(--text-primary)]/90 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+        class="interactive inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] hover:bg-[var(--text-primary)]/90 transition-all duration-200"
       >
         Back to home
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
