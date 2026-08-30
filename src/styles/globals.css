@@ -113,7 +113,7 @@ html[data-theme="light"] .cta-panel {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-alt);
+  color: var(--accent);
   font-family: ui-monospace, 'Courier New', monospace;
 }
 .eyebrow::before {
@@ -121,7 +121,7 @@ html[data-theme="light"] .cta-panel {
   display: block;
   width: 1.5rem;
   height: 1px;
-  background-color: var(--accent-alt);
+  background-color: var(--accent);
 }
 
 .card-base {
@@ -406,14 +406,14 @@ html[data-theme="light"] .deco-scanlines {
   animation: orb-float-a 14s ease-in-out infinite;
 }
 
-.grid-glow-orb--violet {
+.grid-glow-orb--cyan-left {
   bottom: -2%;
   left: 2%;
   width: 420px;
   height: 420px;
   background: radial-gradient(
     circle,
-    rgba(168, 85, 247, 0.7) 0%,
+    rgba(6, 182, 212, 0.6) 0%,
     transparent 80%
   );
   animation: orb-float-b 18s ease-in-out infinite;
@@ -498,14 +498,14 @@ html[data-theme="light"] .deco-scanlines {
     );
   }
 
-  .grid-glow-orb--violet {
+  .grid-glow-orb--cyan-left {
     bottom: -6%;
     left: -8%;
     width: 200px;
     height: 200px;
     background: radial-gradient(
       circle,
-      rgba(168, 85, 247, 0.45) 0%,
+       rgba(6, 182, 212, 0.45) 0%,
       transparent 80%
     );
   }

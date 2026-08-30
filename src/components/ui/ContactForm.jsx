@@ -149,7 +149,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="interactive w-full py-3 md:py-4 rounded-xl text-sm md:text-base font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] hover:opacity-88 transition-all duration-200 flex items-center justify-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40 disabled:opacity-50 hover:-translate-y-0.5 active:translate-y-0"
+        className="interactive w-full py-3 md:py-4 rounded-xl text-sm md:text-base font-semibold bg-[var(--accent)] text-[var(--bg-primary)] hover:opacity-88 transition-all duration-200 flex items-center justify-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40 disabled:opacity-50"
       >
         {status === 'loading' ? (
           <>

@@ -100,7 +100,7 @@ const isServices = activeItem === 'services';
 
       <div class="flex items-center gap-2 justify-end">
         <DarkModeToggle client:load />
-        <a href="/contact" class="ml-3 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] transition-all duration-200 hover:opacity-85 hover:-translate-y-px active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50">
+        <a href="/contact" class="ml-3 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[var(--accent)] text-[var(--bg-primary)] transition-all duration-200 hover:opacity-85 hover:-translate-y-px active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50">
           Hire Me
         </a>
       </div>
@@ -115,9 +115,12 @@ const isServices = activeItem === 'services';
   style="border-color: var(--border);">
   <div class="max-w-7xl mx-auto px-6">
     <div id="mobile-header-inner" class="flex items-center justify-between h-[64px] transition-all duration-300">
-      <a href="/" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50 rounded" aria-label="Arksitec — home">
-        <span class="text-[24px] font-bold tracking-tight text-[var(--text-primary)] hover:opacity-70 transition-opacity duration-200 select-none">
-          Ark<span class="text-[var(--text-primary)]/50">sitec.</span>
+      <a href="/" class="flex items-center gap-2 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/50">
+        <div class="icon bg-[var(--accent)] rounded-full p-2 flex items-center justify-center">
+          <Blocks className='text-white' size={16} />
+        </div>
+        <span class="text-[22px] font-bold tracking-tight select-none whitespace-nowrap text-[var(--text-primary)] hover:opacity-70 transition-opacity duration-200">
+          Ark<span class="opacity-40">sitec.</span>
         </span>
       </a>
       <div class="flex items-center gap-3">
@@ -185,7 +188,7 @@ const isServices = activeItem === 'services';
       ))}
 
       <div class="pt-3 mt-1">
-        <a href="/contact" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] transition-all duration-200"
+        <a href="/contact" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[var(--accent)] text-[var(--bg-primary)] transition-all duration-200"
           data-mobile-link>
           Hire Me
         </a>

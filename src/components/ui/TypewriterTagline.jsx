@@ -70,7 +70,7 @@ export default function TypewriterTagline() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -16, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base md:text-lg font-semibold gradient-text"  >
+            className="text-base md:text-lg font-semibold text-[var(--accent)]"  >
             {taglines[taglineIndex]}
           </motion.p>
         </AnimatePresence>

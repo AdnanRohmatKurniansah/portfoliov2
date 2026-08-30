@@ -58,7 +58,7 @@ export default function ProjectsGrid({ limit, centerFilters = false }) {
               onClick={() => setSelectedFilter(cat.tag)}
               className={`px-4 py-2 rounded-lg text-xs font-medium transition-all duration-200 border focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40 ${
                 selectedFilter === cat.tag
-                  ? 'bg-[var(--text-primary)] text-[var(--bg-primary)] border-transparent font-semibold'
+                  ? 'bg-[var(--accent)] text-[var(--bg-primary)] border-transparent font-semibold'
                   : 'bg-transparent   text-[var(--text-primary)]/55 border-[var(--border)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)]/25 hover:bg-[var(--border)]'
               }`}>
               {cat.name}
@@ -153,7 +153,7 @@ export default function ProjectsGrid({ limit, centerFilters = false }) {
                   <a href={selectedProject.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center w-1/2 justify-center gap-2 px-5 py-2 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)]">
+                    className="flex-1 flex items-center w-1/2 justify-center gap-2 px-5 py-2 rounded-xl bg-[var(--accent)] text-[var(--bg-primary)]">
                     <ExternalLink className="w-4 h-4" />
                     Visit Live Site
                   </a>
