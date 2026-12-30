@@ -2,7 +2,7 @@ export const projectsData = [
   {
     title: "Gubug Bantul",
     img: "/projects/gubug.webp",
-    desc: "Gubug Bantul is the official digital procurement (PBJP) and local marketplace platform of KADIN Bantul and the Bantul Regency Government, connecting government agencies and schools with verified local UMKM through integrated price negotiation, automated PBJP contracts with e-Meterai, Bank Bantul Kasda/QRIS disbursements, and SatSetRide delivery tracking.",
+    desc: "Gubug Bantul is the official e-procurement and local marketplace platform of Pemkab and KADIN Bantul, connecting government agencies with verified local UMKM and Bank Bantul payments.",
     url: "https://gubugbantul.co.id/",
     categories: ["ecommerce", "marketplace", "govtech", "information-system", "web-app"],
     tags: ['Laravel', 'Vue.js', 'Inertia.js', 'Tailwind', 'TypeScript', 'Leaflet', 'Redis', 'Midtrans']
