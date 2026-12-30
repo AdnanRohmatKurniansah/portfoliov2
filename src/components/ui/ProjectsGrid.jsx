@@ -7,6 +7,8 @@ import { X, ExternalLink } from 'lucide-react';
 const filterCategories = [
   { name: 'All', tag: 'all' },
   { name: 'E-Commerce', tag: 'ecommerce' },
+  { name: 'Marketplace', tag: 'marketplace' },
+  { name: 'GovTech', tag: 'govtech' },
   { name: 'Information System', tag: 'information-system' },
   { name: 'Landing Page', tag: 'landing-page' },
   { name: 'Company Profile', tag: 'company-profile' },
@@ -24,8 +26,10 @@ export default function ProjectsGrid({ limit, centerFilters = false }) {
     let result = projectsData;
 
     if (selectedFilter !== 'all') {
-      result = projectsData.filter(
-        (project) => project.category === selectedFilter
+      result = projectsData.filter((project) =>
+        Array.isArray(project.categories)
+          ? project.categories.includes(selectedFilter)
+          : project.category === selectedFilter
       );
     }
 
